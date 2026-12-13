@@ -3,7 +3,7 @@ import type { Input } from './input';
 
 export class Docker {
   private static readonly image = 'ghcr.io/renovatebot/renovate';
-  private static readonly version = '44'; // renovate
+  private static readonly version = '45'; // renovate
 
   private readonly fullImageReference: string;
 
@@ -12,9 +12,7 @@ export class Docker {
     let version = input.getVersion();
 
     if (image?.includes(':')) {
-      info(
-        `Docker image looks like it contains a version, using that as the image itself`,
-      );
+      info(`Docker image looks like it contains a version, using that as the image itself`);
       this.fullImageReference = image;
       return;
     }
